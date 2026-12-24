@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandi Commission Billing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login">
+ <div class="lbox">
+  <h1>Mandi Billing</h1><p>Sign in to manage farmer and buyer bills.</p>
+  <div><label for="u">Username</label><input id="u" autocomplete="username"></div>
+  <div><label for="p">Password</label><input id="p" type="password" autocomplete="current-password"></div>
+  <div id="err"></div>
+  <button id="lb">Login</button>
+  <p style="margin:12px 0 0;font-size:12px">First time? Use admin / admin123, then change it in Settings.</p>
+ </div>
+</div>
+
+<div id="app" hidden>
+ <header><b id="shop">Mandi Billing</b><button id="menu">Menu</button>
+  <nav id="nav">
+   <button data-v="home">Dashboard</button><button data-v="farmers">Farmers</button><button data-v="buyers">Buyers</button><button data-v="out">Outstanding</button><button data-v="set">Settings</button><button id="lo">Logout</button>
+  </nav></header>
+ <main>
+  <section id="v-home">
+   <div class="card"><div style="max-width:200px;margin-bottom:10px"><label for="hd">Day</label><input type="date" id="hd"></div>
+    <div class="g" id="hstats"></div></div>
+   <div class="card"><h3>Each buyer's remaining balance</h3><div class="tw" id="hbuy"></div></div>
+  </section>
+
+  <section id="v-farmers" hidden>
+   <div class="card"><h2 id="ftitle">New farmer bill</h2>
+    <div class="g"><div><label>Farmer name</label><input id="fn"></div><div><label>Date</label><input type="date" id="fd"></div></div>
+    <h3 style="margin-top:14px">Items sold (item, buyer, quantity, price)</h3>
+    <datalist id="bl"></datalist>
+    <div id="frows"></div>
+    <button class="alt" id="addrow" type="button">Add item</button>
+    <div class="g" style="margin-top:14px">
+     <div><label>Commission %</label><input type="number" step="any" id="fc"></div>
+     <div><label>No. of boxes</label><input type="number" step="any" id="fb"></div>
+     <div><label>Rent per box</label><input type="number" step="any" id="fr"></div>
+     <div><label>Labour / vehicle rent</label><input type="number" step="any" id="fl"></div>
+     <div><label>Amount paid to farmer</label><input type="number" step="any" id="fp"></div>
+    </div>
+    <div style="margin-top:12px;max-width:380px">
+     <div class="sum"><span>Total</span><b id="ft">0</b></div>
+     <div class="sum"><span>Commission (−)</span><b id="fcm">0</b></div>
+     <div class="sum"><span>Box rent (−)</span><b id="fbr">0</b></div>
+     <div class="sum"><span>Labour / vehicle (−)</span><b id="fll">0</b></div>
+     <div class="sum big"><span>Net to farmer</span><b id="fnet">0</b></div>
+    </div>
+    <div class="bar"><button id="fsave">Save bill</button><button class="alt" id="fclear">Clear form</button></div>
+   </div>
+   <div class="card"><h3>Saved farmer bills</h3><div class="tw" id="flist"></div></div>
+  </section>
+
+  <section id="v-buyers" hidden>
+   <div class="card"><h2 id="btitle">New buyer bill</h2>
+    <div class="g"><div><label>Buyer name</label><select id="bn"></select></div><div><label>Date</label><input type="date" id="bd"></div></div>
+    <div id="bitems" class="tw" style="margin-top:10px"></div>
+    <div class="g" style="margin-top:12px">
+     <div><label>Total (from farmers' sales)</label><input type="number" step="any" id="bt"></div>
+     <div><label>Commission %</label><input type="number" step="any" id="bc"></div>
+     <div><label>Wages</label><input type="number" step="any" id="bw"></div>
+     <div><label>Miscellaneous charges</label><input type="number" step="any" id="bm"></div>
+     <div><label>Previous balance</label><input type="number" step="any" id="bp"></div>
+     <div><label>Amount received</label><input type="number" step="any" id="br"></div>
+    </div>
+    <div style="margin-top:12px;max-width:380px">
+     <div class="sum"><span>Total</span><b id="bst">0</b></div>
+     <div class="sum"><span>Commission (−)</span><b id="bsc">0</b></div>
+     <div class="sum"><span>Wages + miscellaneous (+)</span><b id="bsw">0</b></div>
+     <div class="sum"><span>Previous balance (+)</span><b id="bsp">0</b></div>
+     <div class="sum"><span>Received (−)</span><b id="bsr">0</b></div>
+     <div class="sum big"><span>Balance due</span><b id="bbal">0</b></div>
+    </div>
+    <div class="bar"><button id="bsave">Save bill</button><button class="alt" id="bclear">Clear form</button></div>
+   </div>
+   <div class="card"><h3>Saved buyer bills</h3><div class="tw" id="blist"></div></div>
+  </section>
+
+  <section id="v-out" hidden>
+   <div class="tabs"><button data-t="f">Farmer</button><button data-t="b">Buyer</button><button data-t="r">Buyer's remaining balance</button></div>
+   <div class="card"><div id="obody" class="tw"></div></div>
+  </section>
+
+  <section id="v-set" hidden>
+   <div class="card"><h2>Settings</h2>
+    <div class="g">
+     <div><label>Shop name</label><input id="s_shop"></div>
+     <div><label>Default farmer commission %</label><input type="number" step="any" id="s_fc"></div>
+     <div><label>Default buyer commission %</label><input type="number" step="any" id="s_bc"></div>
+     <div><label>Default rent per box</label><input type="number" step="any" id="s_box"></div>
+     <div><label>Username</label><input id="s_u"></div>
+     <div><label>Password</label><input id="s_p" type="password"></div>
+    </div>
+    <div class="bar"><button id="s_save">Save settings</button><button class="del" id="s_reset">Erase all data</button></div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox"><div id="mbody"></div>
+ <div class="mact"><button class="alt" id="mprint">Print</button><button class="close" id="mclose">Close</button></div></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
